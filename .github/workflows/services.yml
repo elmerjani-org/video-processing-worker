@@ -9,8 +9,6 @@ jobs:
         image: redis
         ports:
           - 6379:6379
-      db:
-        image: ghrc.io/octocat/testdb:latest
     steps:
       - uses: actions/checkout@v7
       - run: echo "Hello world"
