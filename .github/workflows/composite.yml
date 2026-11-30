@@ -1,0 +1,22 @@
+name: Use composite action
+on: push
+
+jobs:
+  use-composite-action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v7
+        
+      - name: Use composite action
+        id: foo
+        uses: elmerjani-org/unslop@82541831219038c555304d2156185af75595bb92
+        with:
+          who-to-greet: 'Mona the Octocat'
+
+      - run: echo random-number "$RANDOM_NUMBER"
+        shell: bash
+        env:
+          RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+
+        
