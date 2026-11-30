@@ -16,4 +16,7 @@ jobs:
         image: ghrc.io/octocat/testdb:latest
         credentials:
           username: ${{ github.repository_owner }}
-          password: ${{ secrets.ghcr_password }} 
+          password: ${{ secrets.ghcr_password }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "Hello world"
