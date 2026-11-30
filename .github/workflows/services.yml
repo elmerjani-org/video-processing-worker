@@ -9,14 +9,8 @@ jobs:
         image: redis
         ports:
           - 6379:6379
-        credentials:
-          username: ${{ secrets.dockerhub_username }}
-          password: ${{ secrets.dockerhub_password }}
       db:
         image: ghrc.io/octocat/testdb:latest
-        credentials:
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.ghcr_password }}
     steps:
       - uses: actions/checkout@v7
       - run: echo "Hello world"
