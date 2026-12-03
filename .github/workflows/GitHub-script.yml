@@ -12,9 +12,6 @@ jobs:
       contents: read
       issues: write
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
       - name: Add label to the issue
         uses: actions/github-script@v9
         with:
