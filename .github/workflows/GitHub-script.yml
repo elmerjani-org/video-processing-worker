@@ -1,0 +1,25 @@
+name: Use Github Script action
+description: Github Script is an action to run javascript with pre authenticated api clients to the github api
+
+on:
+  issues:
+    types: [opened]
+    
+jobs:
+  github-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Add label to the issue
+        uses: actions/github-script@v9
+        with:
+          script: |
+            github.rest.issues.addLabels({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: ['Triage']
+            })
+    
