@@ -12,7 +12,10 @@ on:
     
 permissions:
   security-events: write
-
+  id-token: write
+  contents: read
+  attestations: write
+  
 jobs:
   analyse:
     name: Analyse code base
@@ -44,6 +47,11 @@ jobs:
 
     - name: Test
       run: go test -v ./...
+
+    - name: Generate artifact attestation
+      uses: actions/attest@v4
+      with:
+        subject-path: bin/worker
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
